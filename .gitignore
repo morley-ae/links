@@ -1,0 +1,6 @@
+.DS_Store
+.wrangler/
+_mobile-preview.html
+_scenekeeper/
+_workers/**/.wrangler/
+node_modules/

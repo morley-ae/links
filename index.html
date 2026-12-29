@@ -1,10 +1,24 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Morley AE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>morley.ae — Links</title>
+  <meta name="description" content="After Effects editing presets, 4K scenepacks, EndlessAudios Discord, and socials by @morley.ae.">
+  <meta name="theme-color" content="#080a16">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morleyae.com/">
+  <meta property="og:title" content="morley.ae">
+  <meta property="og:description" content="After Effects editing presets, 4K scenepacks, EndlessAudios Discord & socials.">
+  <meta property="og:image" content="https://morleyae.com/assets/pfp.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="morley.ae">
+  <meta name="twitter:description" content="After Effects editing presets, 4K scenepacks, EndlessAudios Discord & socials.">
+  <meta name="twitter:image" content="https://morleyae.com/assets/pfp.png">
+
   <link rel="icon" type="image/png" href="assets/pfp.png">
+  <link rel="preload" as="image" href="assets/pfp_opt.jpg">
   <style>
     @property --float-y {
       syntax: "<length>";
@@ -28,27 +42,31 @@
 
     * { box-sizing: border-box; }
 
-    html, body { min-height: 100%; }
+    html, body {
+      min-height: 100%;
+    }
 
     body {
       margin: 0;
-      overflow: hidden;
       color: var(--ink);
       background: var(--night);
-      font-family: "Avenir Next", Avenir, "Helvetica Neue", sans-serif;
+      font-family: "Avenir Next", Avenir, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     .scene {
       position: relative;
       min-height: 100svh;
+      padding: clamp(18px, 3.2vh, 36px) 16px clamp(42px, 6vh, 56px);
       display: grid;
       place-items: center;
       overflow: hidden;
       isolation: isolate;
       background:
-        radial-gradient(circle at 50% 44%, rgba(74, 54, 146, .23), transparent 29%),
-        radial-gradient(circle at 17% 18%, rgba(32, 160, 209, .12), transparent 23%),
-        radial-gradient(circle at 85% 80%, rgba(119, 55, 199, .12), transparent 25%),
+        radial-gradient(circle at 50% 44%, rgba(74, 54, 146, .26), transparent 32%),
+        radial-gradient(circle at 17% 18%, rgba(32, 160, 209, .14), transparent 26%),
+        radial-gradient(circle at 85% 80%, rgba(119, 55, 199, .14), transparent 28%),
         #080a16;
     }
 
@@ -57,67 +75,30 @@
       position: absolute;
       inset: 0;
       z-index: -1;
-      opacity: .3;
-      background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      opacity: .28;
+      background-image:
+        linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
       background-size: 72px 72px;
-      mask-image: radial-gradient(ellipse at center, black, transparent 72%);
+      mask-image: radial-gradient(ellipse at center, black, transparent 74%);
     }
 
-    #particles { position: absolute; inset: 0; z-index: -1; }
-
-    .intro {
-      position: absolute;
-      top: clamp(28px, 7vh, 76px);
-      left: 50%;
-      width: min(90vw, 430px);
-      transform: translateX(-50%);
-      text-align: center;
-      animation: rise .9s cubic-bezier(.2,.8,.2,1) both;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      color: var(--cyan);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .23em;
-      text-transform: uppercase;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 25px;
-      height: 1px;
-      background: var(--cyan);
-      box-shadow: 0 0 10px var(--cyan);
-    }
-
-    h1 {
-      margin: 13px 0 7px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(28px, 5vw, 43px);
-      font-weight: 400;
-      letter-spacing: -.045em;
-    }
-
-    .intro p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
-      letter-spacing: .015em;
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
     }
 
     .phone-wrap {
       position: relative;
-      width: min(90vw, 380px);
+      width: min(90vw, 376px, calc(86svh * 0.49));
+      min-width: 268px;
       aspect-ratio: .49;
-      margin-top: 0;
       transform-style: preserve-3d;
-      perspective: 900px;
+      perspective: 960px;
       will-change: transform, opacity;
-      animation: phone-in 1.8s .12s cubic-bezier(.16, 1, .3, 1) both;
+      animation: phone-in 1.45s .08s cubic-bezier(.16, 1, .3, 1) both;
       cursor: pointer;
     }
 
@@ -126,13 +107,14 @@
       position: absolute;
       left: 12%;
       right: 12%;
-      bottom: -9%;
-      height: 15%;
+      bottom: -8%;
+      height: 14%;
       border-radius: 50%;
       background: #5a38cf;
-      filter: blur(30px);
-      opacity: .42;
+      filter: blur(32px);
+      opacity: .44;
       z-index: -1;
+      transition: opacity .35s ease, transform .35s ease;
     }
 
     .phone {
@@ -142,7 +124,10 @@
       border: 1px solid rgba(255,255,255,.52);
       border-radius: 47px;
       background: linear-gradient(136deg, #d8dce5 0%, #535967 21%, #121521 48%, #737989 79%, #dfe3ed 100%);
-      box-shadow: -12px 20px 55px rgba(0,0,0,.65), 0 0 38px rgba(87,230,255,.17), inset 1px 1px 1px rgba(255,255,255,.8);
+      box-shadow:
+        -12px 20px 55px rgba(0,0,0,.65),
+        0 0 38px rgba(87,230,255,.17),
+        inset 1px 1px 1px rgba(255,255,255,.8);
       --tilt-x: 0deg;
       --tilt-y: 0deg;
       --float-y: 0px;
@@ -150,13 +135,13 @@
       transform-style: preserve-3d;
       backface-visibility: hidden;
       transform: translateY(var(--float-y)) rotateZ(var(--float-z)) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
-      animation: phone-float 5s 1.57s ease-in-out infinite;
+      animation: phone-float 5.2s 1.5s ease-in-out infinite;
       scale: 1;
       transition: filter .35s ease, box-shadow .35s ease, scale .35s ease;
     }
 
     .phone.phone-pulse {
-      filter: brightness(1.1) saturate(1.06);
+      filter: brightness(1.09) saturate(1.06);
     }
 
     .phone.phone-pulse .screen {
@@ -173,7 +158,7 @@
       border: 1px solid rgba(87,230,255,.55);
       border-radius: 50%;
       box-shadow: 0 0 12px rgba(87,230,255,.3), inset 0 0 8px rgba(167,123,255,.25);
-      animation: click-ripple 1s ease-out forwards;
+      animation: click-ripple .95s ease-out forwards;
     }
 
     .screen {
@@ -185,8 +170,8 @@
       backface-visibility: hidden;
       border-radius: 39px;
       background:
-        radial-gradient(circle at 65% 33%, rgba(91, 224, 255, .18), transparent 31%),
-        radial-gradient(circle at 33% 75%, rgba(154, 74, 255, .2), transparent 32%),
+        radial-gradient(circle at 65% 28%, rgba(91, 224, 255, .18), transparent 34%),
+        radial-gradient(circle at 30% 78%, rgba(154, 74, 255, .22), transparent 35%),
         linear-gradient(155deg, #121b38, #080b1a 65%, #17102d);
       box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), inset 0 0 28px rgba(0,0,0,.6);
       transition: box-shadow .35s ease, background .35s ease;
@@ -194,32 +179,34 @@
 
     @media (hover: hover) {
       .phone-wrap:hover .phone {
-        filter: brightness(1.08) saturate(1.12);
-        scale: 1.035;
-        box-shadow: -12px 20px 55px rgba(0,0,0,.65), 0 0 58px rgba(87,230,255,.34), inset 1px 1px 1px rgba(255,255,255,.8);
+        filter: brightness(1.06) saturate(1.1);
+        scale: 1.028;
+        box-shadow:
+          -12px 20px 55px rgba(0,0,0,.65),
+          0 0 56px rgba(87,230,255,.32),
+          inset 1px 1px 1px rgba(255,255,255,.8);
       }
 
       .phone-wrap:hover::after {
         opacity: .65;
-        transform: scale(1.08);
-        transition: opacity .35s ease, transform .35s ease;
+        transform: scale(1.06);
       }
 
       .phone-wrap:hover .screen {
-        box-shadow: inset 0 0 0 1px rgba(255,255,255,.22), inset 0 0 28px rgba(0,0,0,.6), 0 0 22px rgba(87,230,255,.16);
+        box-shadow:
+          inset 0 0 0 1px rgba(255,255,255,.22),
+          inset 0 0 28px rgba(0,0,0,.6),
+          0 0 22px rgba(87,230,255,.16);
       }
-    }
-
-    .screen::before {
-      display: none;
     }
 
     .dynamic-island {
       position: absolute;
       top: 12px;
       left: 50%;
-      width: 91px;
-      height: 27px;
+      width: 27%;
+      max-width: 92px;
+      height: 25px;
       transform: translateX(-50%);
       border-radius: 20px;
       background: #020307;
@@ -229,21 +216,44 @@
 
     .status {
       position: absolute;
-      top: 18px;
-      left: 27px;
-      right: 27px;
+      top: 17px;
+      left: 24px;
+      right: 24px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       font-size: 10px;
       font-weight: 700;
+      letter-spacing: .02em;
       z-index: 2;
+      pointer-events: none;
     }
 
     .status-right { display: flex; gap: 6px; align-items: center; }
-    .signal, .wifi { width: 12px; height: 8px; border-bottom: 2px solid currentColor; opacity: .9; }
-    .wifi { border-radius: 50%; border-top: 2px solid currentColor; }
-    .battery { width: 16px; height: 8px; border: 1px solid currentColor; border-radius: 2px; position: relative; }
-    .battery::after { content: ""; position: absolute; inset: 1px 3px 1px 1px; border-radius: 1px; background: currentColor; }
+    .battery {
+      width: 17px;
+      height: 9px;
+      border: 1px solid rgba(255,255,255,.85);
+      border-radius: 2.5px;
+      position: relative;
+    }
+    .battery::before {
+      content: "";
+      position: absolute;
+      right: -2.5px;
+      top: 2px;
+      width: 1.5px;
+      height: 3.5px;
+      border-radius: 0 1px 1px 0;
+      background: rgba(255,255,255,.75);
+    }
+    .battery::after {
+      content: "";
+      position: absolute;
+      inset: 1.5px 3px 1.5px 1.5px;
+      border-radius: 1px;
+      background: currentColor;
+    }
 
     .screen-content {
       position: absolute;
@@ -252,37 +262,15 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      gap: 6px;
+      gap: 4px;
       overflow-y: auto;
-      padding: 48px 15px 22px;
+      padding: 48px 14px 26px;
       text-align: center;
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
 
     .screen-content::-webkit-scrollbar { display: none; }
-
-    .screen-actions {
-      position: absolute;
-      top: 48px;
-      left: 15px;
-      right: 15px;
-      display: flex;
-      justify-content: space-between;
-      z-index: 2;
-    }
-
-    .action-button {
-      display: grid;
-      width: 25px;
-      height: 25px;
-      place-items: center;
-      color: rgba(255,255,255,.9);
-      border: 1px solid rgba(255,255,255,.2);
-      border-radius: 50%;
-      background: rgba(255,255,255,.08);
-      box-shadow: 0 4px 12px rgba(0,0,0,.2);
-      font: 700 13px/1 "Avenir Next", Avenir, sans-serif;
-    }
 
     .profile-header {
       position: relative;
@@ -290,7 +278,7 @@
       flex-direction: column;
       align-items: center;
       gap: 8px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .profile-avatar {
@@ -310,6 +298,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
     .profile-name {
@@ -323,24 +312,11 @@
     }
 
     .section-title {
-      margin: 8px 0 7px;
+      margin: 10px 0 7px;
       color: rgba(255,255,255,.88);
       font: 700 14px/1 "Avenir Next", Avenir, sans-serif;
       opacity: 0;
       animation: link-button-in .65s var(--link-delay, 0s) cubic-bezier(.08,.82,.22,1) forwards;
-    }
-
-    .orb {
-      position: absolute;
-      top: 34%;
-      width: 105px;
-      height: 105px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #fff 0 2%, #78eaff 9%, #8159ff 42%, transparent 70%);
-      filter: blur(1px);
-      opacity: .9;
-      box-shadow: 0 0 52px rgba(107, 174, 255, .42);
-      animation: float 4s ease-in-out infinite;
     }
 
     .link-list {
@@ -355,7 +331,7 @@
       position: relative;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      gap: 10px;
       width: 100%;
       min-height: 50px;
       padding: 7px 11px 7px 9px;
@@ -363,24 +339,27 @@
       border: 1px solid rgba(255,255,255,.28);
       border-radius: 12px;
       background: linear-gradient(135deg, rgba(255,255,255,.24), rgba(255,255,255,.08));
-      box-shadow: inset 0 1px 1px rgba(255,255,255,.35), inset 0 -1px 1px rgba(0,0,0,.12), 0 7px 18px rgba(0,0,0,.25);
+      box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.35),
+        inset 0 -1px 1px rgba(0,0,0,.12),
+        0 7px 18px rgba(0,0,0,.25);
       -webkit-backdrop-filter: blur(14px) saturate(145%);
       backdrop-filter: blur(14px) saturate(145%);
-      font: 700 13px "Avenir Next", Avenir, sans-serif;
+      font: 700 13px/1.2 "Avenir Next", Avenir, sans-serif;
       text-decoration: none;
+      cursor: pointer;
       transform-style: preserve-3d;
       backface-visibility: hidden;
-      transition: transform .25s ease, background .25s ease, border-color .25s ease, box-shadow .25s ease;
+      transition: transform .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;
       opacity: 0;
-      animation: link-button-in .85s var(--link-delay, 0s) cubic-bezier(.22,.7,.2,1) forwards;
+      animation: link-button-in .75s var(--link-delay, 0s) cubic-bezier(.22,.7,.2,1) forwards;
     }
 
-    .link-button span:nth-child(2) {
-      position: absolute;
-      left: 50%;
-      width: calc(100% - 92px);
-      transform: translateX(-50%);
+    .link-label {
+      flex: 1;
+      min-width: 0;
       text-align: center;
+      padding-inline: 2px;
     }
 
     .link-icon {
@@ -390,7 +369,6 @@
       flex: 0 0 38px;
       place-items: center;
       overflow: hidden;
-      margin-right: 10px;
       border-radius: 50%;
       background: linear-gradient(145deg, #9ceeff, #6856dc);
       color: #fff;
@@ -401,18 +379,42 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
     .link-more {
+      flex: 0 0 22px;
+      display: grid;
+      place-items: center;
       color: rgba(255,255,255,.7);
       font-size: 17px;
       line-height: .5;
       letter-spacing: 1px;
     }
 
-    .link-button:hover { transform: translateY(-2px); background: linear-gradient(135deg, rgba(255,255,255,.38), rgba(255,255,255,.14)); border-color: rgba(255,255,255,.52); box-shadow: inset 0 1px 1px rgba(255,255,255,.5), 0 10px 24px rgba(0,0,0,.35), 0 0 18px rgba(87,230,255,.3); }
-    .link-button:active { transform: translateY(1px) scale(.97); background: rgba(255,255,255,.2); box-shadow: inset 0 2px 4px rgba(0,0,0,.18), 0 3px 8px rgba(0,0,0,.2); }
-    .link-button:focus-visible, .copy-invite:focus-visible, .discord-back:focus-visible { outline: 2px solid rgba(130,235,255,.9); outline-offset: 3px; }
+    .link-button:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, rgba(255,255,255,.38), rgba(255,255,255,.14));
+      border-color: rgba(255,255,255,.52);
+      box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.5),
+        0 10px 24px rgba(0,0,0,.35),
+        0 0 18px rgba(87,230,255,.3);
+    }
+
+    .link-button:active {
+      transform: translateY(1px) scale(.975);
+      background: rgba(255,255,255,.18);
+      box-shadow: inset 0 2px 4px rgba(0,0,0,.18), 0 3px 8px rgba(0,0,0,.2);
+    }
+
+    .link-button:focus-visible,
+    .copy-invite:focus-visible,
+    .discord-back:focus-visible,
+    .page-switch:focus-visible {
+      outline: 2px solid rgba(130,235,255,.92);
+      outline-offset: 2px;
+    }
 
     .page-switch {
       position: relative;
@@ -451,8 +453,6 @@
       transform: scaleX(1);
     }
 
-    .page-switch:focus-visible { outline: 2px solid rgba(130,235,255,.9); outline-offset: 3px; }
-
     .discord-view {
       position: absolute;
       inset: 0;
@@ -462,35 +462,43 @@
       align-items: center;
       justify-content: center;
       gap: 14px;
-      padding: 72px 24px 38px;
+      padding: 68px 22px 36px;
       overflow-y: auto;
-      background: linear-gradient(145deg, rgba(18,27,56,.94), rgba(8,11,26,.97));
+      background: linear-gradient(155deg, rgba(18,27,56,.96), rgba(8,11,26,.98));
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
       text-align: center;
       scrollbar-width: none;
     }
 
     .discord-view::-webkit-scrollbar { display: none; }
-    .discord-view.is-visible { display: flex; animation: discord-in .35s ease both; }
+    .discord-view.is-visible { display: flex; animation: discord-in .32s ease both; }
 
     .discord-back {
       position: absolute;
       top: 48px;
       left: 17px;
       display: grid;
-      width: 29px;
-      height: 29px;
+      width: 30px;
+      height: 30px;
       place-items: center;
-      color: rgba(255,255,255,.9);
+      color: rgba(255,255,255,.92);
       border: 1px solid rgba(255,255,255,.25);
       border-radius: 50%;
       background: rgba(255,255,255,.1);
       cursor: pointer;
-      font: 700 16px/1 "Avenir Next", Avenir, sans-serif;
+      font: 700 17px/1 "Avenir Next", Avenir, sans-serif;
+      transition: background .2s ease, border-color .2s ease;
+    }
+
+    .discord-back:hover {
+      background: rgba(255,255,255,.2);
+      border-color: rgba(87,230,255,.55);
     }
 
     .discord-logo {
-      width: 116px;
-      height: 116px;
+      width: 106px;
+      height: 106px;
       object-fit: cover;
       border: 2px solid rgba(255,255,255,.45);
       border-radius: 50%;
@@ -500,358 +508,464 @@
     .discord-view h2 {
       margin: 0;
       color: #fff;
-      font: 700 22px/1.1 "Avenir Next", Avenir, sans-serif;
+      font: 700 21px/1.1 "Avenir Next", Avenir, sans-serif;
     }
 
     .discord-copy {
       max-width: 230px;
       margin: 0;
       color: rgba(255,255,255,.78);
-      font: 600 12px/1.45 "Avenir Next", Avenir, sans-serif;
+      font: 500 12px/1.45 "Avenir Next", Avenir, sans-serif;
     }
 
     .invite-link {
       width: 100%;
-      padding: 12px 13px;
-      color: rgba(255,255,255,.72);
+      padding: 11px 12px;
+      color: rgba(255,255,255,.78);
       border: 1px solid rgba(255,255,255,.2);
       border-radius: 12px;
-      background: rgba(255,255,255,.08);
+      background: rgba(255,255,255,.07);
       font: 600 11px/1.3 "Avenir Next", Avenir, sans-serif;
+      word-break: break-all;
       user-select: all;
     }
 
     .copy-invite {
       width: 100%;
-      min-height: 47px;
+      min-height: 46px;
       color: #fff;
-      border: 1px solid rgba(255,255,255,.3);
+      border: 1px solid rgba(255,255,255,.32);
       border-radius: 13px;
-      background: linear-gradient(135deg, rgba(255,255,255,.26), rgba(255,255,255,.1));
+      background: linear-gradient(135deg, rgba(139,92,246,.45), rgba(87,230,255,.26));
       box-shadow: inset 0 1px 1px rgba(255,255,255,.35), 0 8px 20px rgba(0,0,0,.22);
       cursor: pointer;
       font: 700 13px "Avenir Next", Avenir, sans-serif;
-      transition: background .25s ease, transform .25s ease;
+      transition: background .25s ease, transform .25s ease, border-color .25s ease;
     }
 
-    .copy-invite:hover { background: linear-gradient(135deg, rgba(255,255,255,.36), rgba(255,255,255,.15)); transform: translateY(-2px); }
-    .copy-invite.is-copied { background: rgba(45,214,154,.35); }
+    .copy-invite:hover {
+      background: linear-gradient(135deg, rgba(139,92,246,.6), rgba(87,230,255,.36));
+      border-color: rgba(255,255,255,.55);
+      transform: translateY(-2px);
+    }
+
+    .copy-invite.is-copied {
+      background: rgba(45,214,154,.36);
+      border-color: rgba(45,214,154,.65);
+    }
 
     .home-indicator {
       position: absolute;
-      bottom: 10px;
+      bottom: 9px;
       left: 50%;
-      width: 93px;
+      width: 92px;
       height: 4px;
       transform: translateX(-50%);
       border-radius: 5px;
-      background: rgba(255,255,255,.85);
+      background: rgba(255,255,255,.82);
+      pointer-events: none;
+      z-index: 6;
     }
 
-    .side-button { position: absolute; background: #888f9f; border-radius: 2px 0 0 2px; left: -3px; box-shadow: inset 0 1px rgba(255,255,255,.4); }
-    .side-button.one { top: 98px; width: 3px; height: 32px; }
-    .side-button.two { top: 143px; width: 3px; height: 55px; }
-    .side-button.three { top: 208px; width: 3px; height: 55px; }
-    .power { position: absolute; right: -3px; top: 156px; width: 3px; height: 83px; border-radius: 0 2px 2px 0; background: #858c9c; }
+    .side-button {
+      position: absolute;
+      background: #888f9f;
+      border-radius: 2px 0 0 2px;
+      left: -3px;
+      box-shadow: inset 0 1px rgba(255,255,255,.4);
+    }
+    .side-button.one { top: 15%; width: 3px; height: 4.5%; }
+    .side-button.two { top: 22%; width: 3px; height: 8%; }
+    .side-button.three { top: 32%; width: 3px; height: 8%; }
+    .power {
+      position: absolute;
+      right: -3px;
+      top: 24%;
+      width: 3px;
+      height: 12%;
+      border-radius: 0 2px 2px 0;
+      background: #858c9c;
+    }
 
-    .corner-note { position: absolute; bottom: 26px; color: rgba(157,165,196,.55); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+    .corner-note {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(157,165,196,.55);
+      font-size: 10px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
 
-    @keyframes rise { from { opacity: 0; transform: translate(-50%, 20px); } to { opacity: 1; transform: translate(-50%, 0); } }
     @keyframes phone-in {
-      from { opacity: 0; transform: translateY(52vh) rotateY(180deg) scale(.82); }
-      38% { opacity: 1; }
+      from { opacity: 0; transform: translateY(38vh) rotateY(180deg) scale(.86); }
+      40% { opacity: 1; }
       to { opacity: 1; transform: translateY(0) rotateY(0deg) scale(1); }
     }
     @keyframes phone-float {
       0%, 100% { --float-y: 0px; --float-z: 0deg; }
-      50% { --float-y: -14px; --float-z: .9deg; }
+      50% { --float-y: -12px; --float-z: .75deg; }
     }
     @keyframes screen-pulse {
       0%, 100% { box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), inset 0 0 28px rgba(0,0,0,.6); }
-      45% { box-shadow: inset 0 0 0 1px rgba(255,255,255,.22), inset 0 0 34px rgba(87,230,255,.2), 0 0 18px rgba(87,230,255,.22); }
+      45% { box-shadow: inset 0 0 0 1px rgba(255,255,255,.24), inset 0 0 34px rgba(87,230,255,.2), 0 0 18px rgba(87,230,255,.22); }
     }
     @keyframes click-ripple {
-      from { opacity: .9; transform: scale(.4); }
-      to { opacity: 0; transform: scale(8); }
+      from { opacity: .88; transform: scale(.4); }
+      to { opacity: 0; transform: scale(7.5); }
     }
-    @keyframes float { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-13px) scale(1.04); } }
     @keyframes link-button-in {
-      from { opacity: 0; transform: translateY(14px) scale(.97); }
+      from { opacity: 0; transform: translateY(12px) scale(.975); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    @keyframes discord-in { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: scale(1); } }
-
-    @media (max-height: 700px) {
-      .phone-wrap { width: min(78vw, 315px); }
-      .corner-note { bottom: 12px; }
+    @keyframes discord-in {
+      from { opacity: 0; transform: scale(.98); }
+      to { opacity: 1; transform: scale(1); }
     }
 
-    @media (max-width: 420px) {
-      .phone-wrap { width: min(92vw, 350px); }
-      .screen-content { padding-inline: 12px; }
-      .link-button { min-height: 50px; }
-      .profile-avatar { width: 84px; height: 84px; }
+    @media (max-width: 390px) {
+      .screen-content { padding: 46px 12px 24px; }
+      .link-button { min-height: 45px; font-size: 12px; gap: 8px; }
+      .link-icon { width: 31px; height: 31px; flex-basis: 31px; }
+      .section-title { margin: 8px 0 5px; }
     }
 
-    @media (max-width: 380px) {
-      .phone-wrap { width: 73vw; }
-      .screen-content { padding-inline: 23px; }
-      .link-button { min-height: 48px; font-size: 12px; }
-      .link-icon { width: 33px; height: 33px; flex-basis: 33px; }
+    @media (prefers-reduced-motion: reduce) {
+      .phone-wrap, .phone, .section-title, .link-button, .page-switch {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      #particles { display: none; }
     }
   </style>
 </head>
 <body>
   <main class="scene">
     <canvas id="particles" aria-hidden="true"></canvas>
-    <div class="phone-wrap" aria-label="iPhone-Ansicht">
+    <div class="phone-wrap" aria-label="morley.ae Link Hub">
       <div class="phone">
-        <span class="side-button one"></span>
-        <span class="side-button two"></span>
-        <span class="side-button three"></span>
-        <span class="power"></span>
+        <span class="side-button one" aria-hidden="true"></span>
+        <span class="side-button two" aria-hidden="true"></span>
+        <span class="side-button three" aria-hidden="true"></span>
+        <span class="power" aria-hidden="true"></span>
         <div class="screen">
-          <div class="dynamic-island"></div>
-          <div class="status"><span>9:41</span><span class="status-right"><i class="battery"></i></span></div>
+          <div class="dynamic-island" aria-hidden="true"></div>
+          <div class="status" aria-hidden="true">
+            <span>9:41</span>
+            <span class="status-right"><i class="battery"></i></span>
+          </div>
           <div class="screen-content">
-            <div class="profile-header">
-              <div class="profile-avatar"><img src="assets/pfp.png" alt="Morley AE"></div>
+            <header class="profile-header">
+              <div class="profile-avatar">
+                <img src="assets/pfp_opt.jpg" alt="morley.ae" width="92" height="92" fetchpriority="high" decoding="async">
+              </div>
               <div class="profile-name">morley.ae</div>
-            </div>
+            </header>
 
             <section class="link-section">
-              <h3 class="section-title">Payhip</h3>
+              <h2 class="section-title">Payhip</h2>
               <div class="link-list">
                 <a class="link-button" href="https://payhip.com/morleyae" data-counter="payhip" target="_blank" rel="noopener noreferrer">
-                  <span class="link-icon"><img src="assets/payhip_logo.webp" alt=""></span><span>Get my editing presets</span><span class="link-more">⋮</span>
+                  <span class="link-icon"><img src="assets/payhip_logo.webp" alt="" width="38" height="38" decoding="async"></span>
+                  <span class="link-label">Get my editing presets</span>
+                  <span class="link-more" aria-hidden="true">⋮</span>
                 </a>
-                <a class="link-button" href="https://payhip.com/morleyaescenepacks" data-counter="scenepacks" target="_blank" rel="noopener noreferrer">
-                  <span class="link-icon"><img src="assets/payhip_logo.webp" alt=""></span><span>Download my scenepacks</span><span class="link-more">⋮</span>
+                <a class="link-button" href="/scenepacks/" data-counter="scenepacks" target="_top">
+                  <span class="link-icon"><img src="assets/payhip_logo.webp" alt="" width="38" height="38" decoding="async"></span>
+                  <span class="link-label">Download my scenepacks</span>
+                  <span class="link-more" aria-hidden="true">⋮</span>
                 </a>
               </div>
             </section>
 
             <section class="link-section">
-              <h3 class="section-title">EndlessAudios™</h3>
+              <h2 class="section-title">EndlessAudios™</h2>
               <div class="link-list">
-                <button class="link-button" type="button" id="discord-link" data-counter="dc-server">
-                  <span class="link-icon"><img src="assets/logo.png" alt=""></span><span>Discord Server</span><span class="link-more">⋮</span>
+                <button class="link-button" type="button" id="discord-link" data-counter="dc-server" aria-haspopup="dialog" aria-expanded="false" aria-controls="discord-view">
+                  <span class="link-icon"><img src="assets/logo_opt.jpg" alt="" width="38" height="38" decoding="async"></span>
+                  <span class="link-label">Discord Server</span>
+                  <span class="link-more" aria-hidden="true">⋮</span>
                 </button>
               </div>
             </section>
 
             <section class="link-section">
-              <h3 class="section-title">TikTok</h3>
+              <h2 class="section-title">TikTok</h2>
               <div class="link-list">
                 <a class="link-button" href="https://tiktok.com/@morley.ae" data-counter="morleyae-tt" target="_blank" rel="noopener noreferrer">
-                  <span class="link-icon"><img src="assets/tiktok_logo.avif" alt=""></span><span>morley.ae</span><span class="link-more">⋮</span>
+                  <span class="link-icon"><img src="assets/tiktok_logo.avif" alt="" width="38" height="38" decoding="async"></span>
+                  <span class="link-label">morley.ae</span>
+                  <span class="link-more" aria-hidden="true">⋮</span>
                 </a>
                 <a class="link-button" href="https://tiktok.com/@endlessaudioss" data-counter="endlessaudios-tt" target="_blank" rel="noopener noreferrer">
-                  <span class="link-icon"><img src="assets/tiktok_logo.avif" alt=""></span><span>EndlessAudios™</span><span class="link-more">⋮</span>
+                  <span class="link-icon"><img src="assets/tiktok_logo.avif" alt="" width="38" height="38" decoding="async"></span>
+                  <span class="link-label">EndlessAudios™</span>
+                  <span class="link-more" aria-hidden="true">⋮</span>
                 </a>
               </div>
             </section>
 
             <section class="link-section">
-              <h3 class="section-title">Instagram</h3>
+              <h2 class="section-title">Instagram</h2>
               <div class="link-list">
                 <a class="link-button" href="https://instagram.com/morley.ae" data-counter="instagram-morleyae" target="_blank" rel="noopener noreferrer">
-                  <span class="link-icon"><img src="assets/instagram_logo.webp" alt=""></span><span>morley.ae</span><span class="link-more">⋮</span>
+                  <span class="link-icon"><img src="assets/instagram_logo_opt.png" alt="" width="38" height="38" decoding="async"></span>
+                  <span class="link-label">morley.ae</span>
+                  <span class="link-more" aria-hidden="true">⋮</span>
                 </a>
               </div>
             </section>
-
           </div>
-          <section class="discord-view" id="discord-view" aria-hidden="true">
-            <button class="discord-back" type="button" id="discord-back" aria-label="Zurück">‹</button>
-            <img class="discord-logo" src="assets/logo.png" alt="EndlessAudios Logo">
-            <h2>EndlessAudios™</h2>
-            <p class="discord-copy">Copy the link and paste it into your browser!</p>
+
+          <section class="discord-view" id="discord-view" role="dialog" aria-modal="true" aria-labelledby="discord-title" aria-hidden="true">
+            <button class="discord-back" type="button" id="discord-back" aria-label="Back">‹</button>
+            <img class="discord-logo" src="assets/logo_opt.jpg" alt="EndlessAudios Logo" width="106" height="106" decoding="async">
+            <h2 id="discord-title">EndlessAudios™</h2>
+            <p class="discord-copy">Copy the invite link and paste it into your browser or Discord.</p>
             <div class="invite-link">https://discord.gg/ehVMQtUacr</div>
             <button class="copy-invite" type="button" id="copy-invite">Copy Link</button>
           </section>
-          <div class="home-indicator"></div>
+
+          <div class="home-indicator" aria-hidden="true"></div>
         </div>
       </div>
     </div>
-    <div class="corner-note">© 2026 morley.ae</div>
+    <footer class="corner-note">© 2026 morley.ae</footer>
   </main>
 
   <script>
     const counterApiBase = 'https://api.counterapi.dev/v2/morleyae';
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // Live local time in status bar
+    const statusTime = document.getElementById('status-time');
+    function updateClock() {
+      if (!statusTime) return;
+      const now = new Date();
+      statusTime.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    // Click counter tracking
     function trackCounter(counterName) {
-      const cacheBuster = `?t=${Date.now()}`;
-      fetch(`${counterApiBase}/${encodeURIComponent(counterName)}/up${cacheBuster}`, {
+      if (!counterName) return;
+      fetch(`${counterApiBase}/${encodeURIComponent(counterName)}/up?t=${Date.now()}`, {
         method: 'GET',
         keepalive: true,
         mode: 'cors'
-      }).catch((error) => {
-        console.error('CounterAPI tracking failed:', error);
-      });
+      }).catch(() => {});
     }
 
-    document.querySelectorAll('[data-counter]').forEach((link) => {
-      link.addEventListener('click', () => {
-        trackCounter(link.dataset.counter);
-      });
+    document.querySelectorAll('[data-counter]').forEach((el) => {
+      el.addEventListener('click', () => trackCounter(el.dataset.counter));
     });
 
-    const canvas = document.getElementById('particles');
-    const context = canvas.getContext('2d');
-    const particles = [];
-    const pointer = { x: null, y: null };
-    const particleCount = 105;
+    // Stagger entrance animations
+    document.querySelectorAll('.section-title, .link-button').forEach((element, index) => {
+      element.style.setProperty('--link-delay', `${Math.min(index * 95, 900)}ms`);
+    });
 
-    function resize() {
-      const density = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = window.innerWidth * density;
-      canvas.height = window.innerHeight * density;
-      canvas.style.width = window.innerWidth + 'px';
-      canvas.style.height = window.innerHeight + 'px';
-      context.setTransform(density, 0, 0, density, 0, 0);
-    }
-
-    function createParticle() {
-      return {
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        radius: Math.random() * 1.7 + .35,
-        speed: Math.random() * .34 + .08,
-        drift: (Math.random() - .5) * .18,
-        burstX: 0,
-        burstY: 0,
-        alpha: Math.random() * .55 + .16,
-        hue: Math.random() > .5 ? 190 : 260
-      };
-    }
-
-    function draw() {
-      context.clearRect(0, 0, window.innerWidth, window.innerHeight);
-      for (const particle of particles) {
-        particle.y -= particle.speed;
-        particle.x += particle.drift + particle.burstX;
-        particle.y += particle.burstY;
-        particle.burstX *= .94;
-        particle.burstY *= .94;
-        if (particle.y < -10) { particle.y = window.innerHeight + 10; particle.x = Math.random() * window.innerWidth; }
-        if (particle.x < -10 || particle.x > window.innerWidth + 10) particle.drift *= -1;
-        const distance = pointer.x === null ? 999 : Math.hypot(particle.x - pointer.x, particle.y - pointer.y);
-        const glow = distance < 120 ? (1 - distance / 120) * .8 : 0;
-        context.beginPath();
-        context.arc(particle.x, particle.y, particle.radius + glow, 0, Math.PI * 2);
-        context.fillStyle = `hsla(${particle.hue}, 90%, 75%, ${particle.alpha + glow})`;
-        context.shadowBlur = glow * 16;
-        context.shadowColor = particle.hue === 190 ? '#57e6ff' : '#a77bff';
-        context.fill();
-      }
-      context.shadowBlur = 0;
-      requestAnimationFrame(draw);
-    }
-
-    resize();
-    for (let index = 0; index < particleCount; index += 1) particles.push(createParticle());
-    window.addEventListener('resize', resize);
-    window.addEventListener('pointermove', (event) => { pointer.x = event.clientX; pointer.y = event.clientY; });
-    window.addEventListener('pointerleave', () => { pointer.x = null; pointer.y = null; });
-
+    // Discord overlay
     const discordLink = document.getElementById('discord-link');
     const discordView = document.getElementById('discord-view');
     const discordBack = document.getElementById('discord-back');
     const copyInvite = document.getElementById('copy-invite');
     const discordInvite = 'https://discord.gg/ehVMQtUacr';
+
+    function openDiscord() {
+      discordView.classList.add('is-visible');
+      discordView.setAttribute('aria-hidden', 'false');
+      discordLink?.setAttribute('aria-expanded', 'true');
+      discordBack?.focus();
+    }
+
+    function closeDiscord() {
+      if (!discordView.classList.contains('is-visible')) return;
+      discordView.classList.remove('is-visible');
+      discordView.setAttribute('aria-hidden', 'true');
+      discordLink?.setAttribute('aria-expanded', 'false');
+      copyInvite.textContent = 'Copy Link';
+      copyInvite.classList.remove('is-copied');
+      discordLink?.focus();
+    }
+
+    discordLink?.addEventListener('click', openDiscord);
+    discordBack?.addEventListener('click', closeDiscord);
+    window.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeDiscord();
+    });
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        const helper = document.createElement('textarea');
+        helper.value = text;
+        helper.setAttribute('readonly', '');
+        helper.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+        document.body.appendChild(helper);
+        helper.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch {}
+        helper.remove();
+        return ok;
+      }
+    }
+
+    copyInvite?.addEventListener('click', async () => {
+      const ok = await copyText(discordInvite);
+      copyInvite.textContent = ok ? 'Copied to Clipboard!' : 'Copy manually above';
+      copyInvite.classList.toggle('is-copied', ok);
+    });
+
+    // Phone pulse & subtle tilt
     const phoneWrap = document.querySelector('.phone-wrap');
     const phone = phoneWrap.querySelector('.phone');
     const scene = document.querySelector('.scene');
-    document.querySelectorAll('.section-title, .link-button').forEach((element, index) => {
-      element.style.setProperty('--link-delay', `${index * 150}ms`);
-    });
     const tilt = { targetX: 0, targetY: 0, currentX: 0, currentY: 0, returning: false };
 
-    function triggerPhonePulse() {
+    phoneWrap.addEventListener('click', () => {
       phone.classList.remove('phone-pulse');
       void phone.offsetWidth;
       phone.classList.add('phone-pulse');
-      window.setTimeout(() => phone.classList.remove('phone-pulse'), 600);
-    }
-
-    phoneWrap.addEventListener('click', () => {
-      triggerPhonePulse();
+      setTimeout(() => phone.classList.remove('phone-pulse'), 600);
     });
 
-    scene.addEventListener('click', (event) => {
-      if (event.target.closest('.phone-wrap')) return;
-      for (const particle of particles) {
-        const offsetX = particle.x - event.clientX;
-        const offsetY = particle.y - event.clientY;
-        const distance = Math.hypot(offsetX, offsetY);
-        if (distance > 220 || distance < 1) continue;
-        const strength = (1 - distance / 220) * .9;
-        particle.burstX += (offsetX / distance) * strength;
-        particle.burstY += (offsetY / distance) * strength;
+    if (!reduceMotion) {
+      const canvas = document.getElementById('particles');
+      const context = canvas.getContext('2d');
+      const particles = [];
+      const pointer = { x: null, y: null };
+      let rafId = null;
+
+      function targetParticleCount() {
+        return window.innerWidth < 640 ? 52 : 92;
       }
-      const ripple = document.createElement('span');
-      ripple.className = 'click-ripple';
-      ripple.style.left = `${event.clientX}px`;
-      ripple.style.top = `${event.clientY}px`;
-      scene.appendChild(ripple);
-      ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
-    });
 
-    function updatePhoneTilt() {
-      const tiltEase = tilt.returning ? .025 : .08;
-      tilt.currentX += (tilt.targetX - tilt.currentX) * tiltEase;
-      tilt.currentY += (tilt.targetY - tilt.currentY) * tiltEase;
-      phone.style.setProperty('--tilt-x', `${tilt.currentX.toFixed(2)}deg`);
-      phone.style.setProperty('--tilt-y', `${tilt.currentY.toFixed(2)}deg`);
-      requestAnimationFrame(updatePhoneTilt);
-    }
-
-    window.addEventListener('pointermove', (event) => {
-      if (!window.matchMedia('(hover: hover)').matches || !phoneWrap.matches(':hover')) return;
-      tilt.returning = false;
-      const bounds = phoneWrap.getBoundingClientRect();
-      const normalizedX = (event.clientX - (bounds.left + bounds.width / 2)) / (bounds.width / 2);
-      const normalizedY = (event.clientY - (bounds.top + bounds.height / 2)) / (bounds.height / 2);
-      tilt.targetY = Math.max(-8, Math.min(8, normalizedX * 8));
-      tilt.targetX = Math.max(-4, Math.min(4, normalizedY * -4));
-    });
-
-    phoneWrap.addEventListener('pointerleave', () => {
-      tilt.returning = true;
-      tilt.targetX = 0;
-      tilt.targetY = 0;
-    });
-
-    window.addEventListener('pointerleave', () => {
-      tilt.returning = true;
-      tilt.targetX = 0;
-      tilt.targetY = 0;
-    });
-
-    discordLink.addEventListener('click', () => {
-      discordView.classList.add('is-visible');
-      discordView.setAttribute('aria-hidden', 'false');
-    });
-
-    discordBack.addEventListener('click', () => {
-      discordView.classList.remove('is-visible');
-      discordView.setAttribute('aria-hidden', 'true');
-      copyInvite.textContent = 'Copy Link';
-      copyInvite.classList.remove('is-copied');
-    });
-
-    copyInvite.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(discordInvite);
-        copyInvite.textContent = 'Copied to Clipboard';
-        copyInvite.classList.add('is-copied');
-      } catch (error) {
-        copyInvite.textContent = 'Copy not available';
+      function createParticle() {
+        return {
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          radius: Math.random() * 1.6 + .35,
+          speed: Math.random() * .32 + .08,
+          drift: (Math.random() - .5) * .16,
+          burstX: 0,
+          burstY: 0,
+          alpha: Math.random() * .5 + .16,
+          hue: Math.random() > .5 ? 190 : 260
+        };
       }
-    });
-    updatePhoneTilt();
-    draw();
+
+      function resize() {
+        const density = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = window.innerWidth * density;
+        canvas.height = window.innerHeight * density;
+        canvas.style.width = `${window.innerWidth}px`;
+        canvas.style.height = `${window.innerHeight}px`;
+        context.setTransform(density, 0, 0, density, 0, 0);
+
+        const desired = targetParticleCount();
+        while (particles.length < desired) particles.push(createParticle());
+        if (particles.length > desired) particles.length = desired;
+      }
+
+      function draw() {
+        context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (const p of particles) {
+          p.y -= p.speed;
+          p.x += p.drift + p.burstX;
+          p.y += p.burstY;
+          p.burstX *= .94;
+          p.burstY *= .94;
+          if (p.y < -10) { p.y = window.innerHeight + 10; p.x = Math.random() * window.innerWidth; }
+          if (p.x < -10 || p.x > window.innerWidth + 10) p.drift *= -1;
+          const distance = pointer.x === null ? 999 : Math.hypot(p.x - pointer.x, p.y - pointer.y);
+          const glow = distance < 120 ? (1 - distance / 120) * .75 : 0;
+          context.beginPath();
+          context.arc(p.x, p.y, p.radius + glow, 0, Math.PI * 2);
+          context.fillStyle = `hsla(${p.hue}, 90%, 75%, ${p.alpha + glow})`;
+          if (glow > 0.05) {
+            context.shadowBlur = glow * 14;
+            context.shadowColor = p.hue === 190 ? '#57e6ff' : '#a77bff';
+          } else {
+            context.shadowBlur = 0;
+          }
+          context.fill();
+        }
+        context.shadowBlur = 0;
+        rafId = requestAnimationFrame(draw);
+      }
+
+      function updatePhoneTilt() {
+        const tiltEase = tilt.returning ? .03 : .08;
+        tilt.currentX += (tilt.targetX - tilt.currentX) * tiltEase;
+        tilt.currentY += (tilt.targetY - tilt.currentY) * tiltEase;
+        phone.style.setProperty('--tilt-x', `${tilt.currentX.toFixed(2)}deg`);
+        phone.style.setProperty('--tilt-y', `${tilt.currentY.toFixed(2)}deg`);
+        requestAnimationFrame(updatePhoneTilt);
+      }
+
+      resize();
+      draw();
+      updatePhoneTilt();
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('pointermove', (event) => {
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+        if (!window.matchMedia('(hover: hover)').matches || !phoneWrap.matches(':hover')) return;
+        tilt.returning = false;
+        const bounds = phoneWrap.getBoundingClientRect();
+        const nx = (event.clientX - (bounds.left + bounds.width / 2)) / (bounds.width / 2);
+        const ny = (event.clientY - (bounds.top + bounds.height / 2)) / (bounds.height / 2);
+        tilt.targetY = Math.max(-7.5, Math.min(7.5, nx * 7.5));
+        tilt.targetX = Math.max(-4, Math.min(4, ny * -4));
+      });
+
+      const resetTilt = () => {
+        tilt.returning = true;
+        tilt.targetX = 0;
+        tilt.targetY = 0;
+        pointer.x = null;
+        pointer.y = null;
+      };
+
+      phoneWrap.addEventListener('pointerleave', resetTilt);
+      window.addEventListener('pointerleave', resetTilt);
+
+      scene.addEventListener('click', (event) => {
+        if (event.target.closest('.phone-wrap')) return;
+        for (const p of particles) {
+          const ox = p.x - event.clientX;
+          const oy = p.y - event.clientY;
+          const d = Math.hypot(ox, oy);
+          if (d > 220 || d < 1) continue;
+          const s = (1 - d / 220) * .9;
+          p.burstX += (ox / d) * s;
+          p.burstY += (oy / d) * s;
+        }
+        const ripple = document.createElement('span');
+        ripple.className = 'click-ripple';
+        ripple.style.left = `${event.clientX}px`;
+        ripple.style.top = `${event.clientY}px`;
+        scene.appendChild(ripple);
+        ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = null;
+        } else if (!rafId) {
+          draw();
+        }
+      });
+    }
   </script>
 </body>
 </html>

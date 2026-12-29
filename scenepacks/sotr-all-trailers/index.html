@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SOTR All Trailers / Teasers (4K) — morley.ae</title>
+  <meta name="description" content="Sunrise on the Reaping · 6:59 min · 320 MB · Free Scenepack">
+  <meta name="theme-color" content="#0f1115">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morleyae.com/scenepacks/sotr-all-trailers/">
+  <meta property="og:title" content="SOTR All Trailers / Teasers (4K) — morley.ae">
+  <meta property="og:description" content="Sunrise on the Reaping · 6:59 min · 320 MB · Free Scenepack">
+  <meta property="og:image" content="https://morleyae.com/scenepacks/covers/sotr-all-trailers.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SOTR All Trailers / Teasers (4K) — morley.ae">
+  <meta name="twitter:description" content="Sunrise on the Reaping · 6:59 min · 320 MB · Free Scenepack">
+  <meta name="twitter:image" content="https://morleyae.com/scenepacks/covers/sotr-all-trailers.jpg">
+  <link rel="canonical" href="https://morleyae.com/scenepacks/sotr-all-trailers/">
+
+  <link rel="icon" type="image/png" href="../../assets/pfp.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body data-base="../" data-pack="sotr-all-trailers">
+  <!-- Toast notification -->
+  <div id="siteToast" class="sk-toast" role="status" aria-live="polite" hidden></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-lockup" href="../../" aria-label="Back to morley.ae links">
+        <img class="brand-avatar" src="../../assets/pfp_opt.jpg" alt="morley.ae" width="30" height="30">
+        <span class="brand-name">morley.ae</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../../">Links</a>
+        <a href="https://payhip.com/morleyae" target="_blank" rel="noopener noreferrer">Payhip</a>
+        <button class="nav-link-btn" type="button" data-open-discord>Discord</button>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="https://payhip.com/morleyae" target="_blank" rel="noopener noreferrer">
+          <span>Presets</span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 11 11 5M6 5h5v5"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="catalogView">
+      <section class="hero-section">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="container hero-copy">
+          <h1>morley.ae's <span>scenepacks</span></h1>
+          <p class="hero-lead">Browse by character or movie.</p>
+        </div>
+      </section>
+
+      <section class="library-section">
+        <div class="container">
+          <div class="controls-panel" aria-label="Search and filters">
+            <div class="controls-top">
+              <div class="search-wrap" id="searchWrap">
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="M20 20l-3.5-3.5"></path>
+                </svg>
+                <div class="search-ghost" id="searchGhost" aria-hidden="true">
+                  <span id="searchGhostTyped" class="search-ghost-typed"></span><span id="searchGhostRest" class="search-ghost-rest"></span>
+                </div>
+                <input id="searchInput" type="search" placeholder="Search character, movie, or tag..." autocomplete="off" spellcheck="false" aria-label="Search scenepacks">
+                <button id="clearSearchBtn" class="clear-btn" type="button" aria-label="Clear search">×</button>
+              </div>
+
+              <!-- Custom Sort Dropdown (non-OS) -->
+              <div class="custom-select" id="sortDropdown">
+                <button id="sortTrigger" class="custom-select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="sortMenu">
+                  <span id="sortLabel">Sort: Newest</span>
+                  <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 9l6 6 6-6"></path>
+                  </svg>
+                </button>
+                <ul id="sortMenu" class="custom-select-menu" role="listbox" aria-label="Sort scenepacks" hidden>
+                  <li role="option" data-value="newest" aria-selected="true" tabindex="-1">
+                    <span>Newest</span>
+                    <svg class="option-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                  </li>
+                  <li role="option" data-value="downloads" aria-selected="false" tabindex="-1">
+                    <span>Most Downloaded</span>
+                    <svg class="option-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                  </li>
+                  <li role="option" data-value="name" aria-selected="false" tabindex="-1">
+                    <span>Name A–Z</span>
+                    <svg class="option-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                  </li>
+                  <li role="option" data-value="size-desc" aria-selected="false" tabindex="-1">
+                    <span>Size: Largest</span>
+                    <svg class="option-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                  </li>
+                  <li role="option" data-value="size-asc" aria-selected="false" tabindex="-1">
+                    <span>Size: Smallest</span>
+                    <svg class="option-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="filter-bar">
+              <div id="filterChips" class="filter-chips" role="group" aria-label="Filter scenepacks"></div>
+              <span id="resultCount" class="result-count">Loading packs…</span>
+            </div>
+          </div>
+
+          <div class="packs-panel">
+            <section id="packsGrid" class="packs-grid" aria-live="polite"></section>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Dedicated Pack Detail Page -->
+    <section id="packDetailView" class="detail-page" hidden aria-live="polite">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="detail-topbar">
+          <button id="detailBackBtn" class="detail-back-btn" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5"></path>
+              <path d="m12 19-7-7 7-7"></path>
+            </svg>
+            <span>All Scenepacks</span>
+          </button>
+          <div id="detailBreadcrumb" class="detail-breadcrumb"></div>
+        </div>
+
+        <article class="detail-card">
+          <div class="detail-preview-col">
+            <img id="detailCover" class="detail-cover-large" src="" alt="" width="600" height="600">
+          </div>
+
+          <div class="detail-info-col">
+            <div class="detail-badges-row">
+              <div id="detailBadges" class="detail-badges"></div>
+              <span id="detailNewBadge" class="badge badge-new" hidden>New</span>
+            </div>
+
+            <h1 id="detailTitle" class="detail-title"></h1>
+            <div class="detail-subtitle-row">
+              <p id="detailSubtitle" class="detail-subtitle"></p>
+              <span id="detailDownloads" class="detail-downloads" hidden>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M12 3v12"></path>
+                  <path d="M7 10l5 5 5-5"></path>
+                  <path d="M5 20h14"></path>
+                </svg>
+                <span id="detailDownloadsValue">0</span> downloads
+              </span>
+            </div>
+
+            <dl id="detailSpecs" class="modal-details-list"></dl>
+
+            <div id="detailActions" class="modal-actions"></div>
+
+            <p id="detailNote" class="detail-note"></p>
+          </div>
+        </article>
+
+        <section id="relatedSection" class="related-section" hidden>
+          <div class="related-header">
+            <h2 id="relatedHeading" class="category-heading">More Scenepacks</h2>
+            <button id="relatedViewAllBtn" class="related-viewall-link" type="button">View all →</button>
+          </div>
+          <div id="relatedGrid" class="packs-grid"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 morley.ae · Free to use with credit (@morley.ae)</p>
+      <div class="footer-links">
+        <a href="../../">Links</a>
+        <a href="https://payhip.com/morleyae" target="_blank" rel="noopener noreferrer">Payhip</a>
+        <button class="footer-link-btn" type="button" data-open-discord>Discord</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Promo Download Gate Modal -->
+  <div id="promoGateModal" class="modal-backdrop modal-backdrop-video" hidden>
+    <div class="modal-card promo-gate-card" role="dialog" aria-modal="true" aria-labelledby="promoGateHeading">
+      <button id="promoGateCloseBtn" class="modal-close" type="button" aria-label="Close download gate">×</button>
+
+      <div class="promo-gate-top">
+        <span id="promoGateStatus" class="promo-gate-status">Preparing your download…</span>
+        <span id="promoGateTimer" class="promo-gate-timer">20s</span>
+      </div>
+      <div class="promo-progress-track" aria-hidden="true">
+        <div id="promoProgressFill" class="promo-progress-fill"></div>
+      </div>
+
+      <div id="promoCardContainer" class="promo-spotlight"></div>
+
+      <div id="promoGateFooter" class="promo-gate-footer"></div>
+    </div>
+  </div>
+
+  <!-- Discord Modal -->
+  <div id="discordModal" class="modal-backdrop" hidden>
+    <div class="modal-card discord-modal-card" role="dialog" aria-modal="true" aria-labelledby="discordModalTitle">
+      <button id="discordCloseBtn" class="modal-close" type="button" aria-label="Close Discord dialog">×</button>
+      <img class="discord-modal-logo" src="../../assets/logo_opt.jpg" alt="EndlessAudios Logo" width="88" height="88" decoding="async">
+      <h2 id="discordModalTitle" class="discord-modal-title">EndlessAudios™</h2>
+      <p class="discord-modal-copy">Copy the invite link and paste it into your browser or Discord.</p>
+      <div class="discord-invite-box">https://discord.gg/ehVMQtUacr</div>
+      <div class="modal-actions">
+        <button id="discordCopyBtn" class="modal-btn modal-btn-primary" type="button">Copy Invite Link</button>
+        <a class="modal-btn modal-btn-secondary" href="https://discord.gg/ehVMQtUacr" target="_blank" rel="noopener noreferrer">Open Discord ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../app.js" defer></script>
+</body>
+</html>
